@@ -134,7 +134,18 @@ body{
 #streaming-analysis,
 #pan-tilt-analysis,
 #system-flowchart,
-#finalized-concept{
+#finalized-concept,
+#phase-3,
+#gimbal-camera-system,
+#camera-vibration-testing,
+#camera-tracking-switching,
+#experimental-procedures-results,
+#project-budget,
+#equipment-list,
+#gantt-charts,
+#conclusions-next-steps,
+#appendix-supporting-documentation,
+#references{
     scroll-margin-top:100px;
 }
 
@@ -759,6 +770,194 @@ body{
 
 .quality-labels text:nth-child(3){
     fill:#e86723;
+}
+
+.phase3-asset-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    margin:24px 0;
+}
+
+.phase3-asset{
+    min-width:0;
+    margin:18px 0 24px;
+}
+
+.phase3-asset-grid .phase3-asset{
+    margin:0;
+}
+
+.phase3-asset img{
+    display:block;
+    width:100%;
+    max-height:480px;
+    object-fit:contain;
+    border:1px solid #dfe7ef;
+    border-radius:10px;
+    background:#f3f5f8;
+}
+
+.phase3-video-player video{
+    display:block;
+    width:100%;
+    max-height:70vh;
+    border-radius:10px;
+    background:#101a29;
+}
+
+.phase3-asset-wide{
+    grid-column:1 / -1;
+}
+
+.phase3-asset-placeholder{
+    display:flex;
+    min-height:210px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:24px;
+    border:1px dashed #9bb9bb;
+    border-radius:10px;
+    background:linear-gradient(135deg,#f3f8fa,#fbfcfe);
+    color:#526478;
+    text-align:center;
+}
+
+.phase3-asset-placeholder span{
+    color:#203b5a;
+    font-weight:700;
+}
+
+.phase3-asset-placeholder code,
+.phase3-video-placeholder code{
+    max-width:100%;
+    color:#138b78;
+    font-size:.8rem;
+    overflow-wrap:anywhere;
+}
+
+.phase3-asset figcaption{
+    margin-top:9px;
+    color:#68788d;
+    font-size:.84rem;
+    line-height:1.5;
+}
+
+.phase3-table{
+    min-width:760px;
+}
+
+.phase3-table th,
+.phase3-table td{
+    white-space:normal;
+}
+
+.phase3-note{
+    padding:13px 15px;
+    border-left:4px solid #e5a944;
+    border-radius:0 8px 8px 0;
+    background:#fff8eb;
+    color:#6f552c !important;
+}
+
+.phase3-details{
+    max-width:100%;
+    margin:18px 0;
+    border:1px solid #dfe7ef;
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 6px 20px rgba(27,48,78,.05);
+}
+
+.phase3-details summary{
+    padding:14px 16px;
+    color:#203b5a;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.phase3-details summary::marker{
+    color:#159579;
+}
+
+.phase3-details > :not(summary){
+    margin-right:16px;
+    margin-left:16px;
+}
+
+.phase3-details > :last-child{
+    margin-bottom:16px;
+}
+
+.phase3-code{
+    max-height:480px;
+    overflow:auto;
+    padding:16px;
+    border-radius:8px;
+    background:#101a29;
+    color:#e4edf7;
+    font: .82rem/1.6 Consolas, "Courier New", monospace;
+    tab-size:2;
+}
+
+.phase3-code code{
+    white-space:pre;
+}
+
+.phase3-video-placeholder{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin:18px 0;
+    padding:20px;
+    border:1px dashed #9bb9bb;
+    border-radius:10px;
+    background:#f6fafb;
+    color:#526478;
+}
+
+.phase3-video-placeholder strong{
+    color:#203b5a;
+}
+
+.phase3-references{
+    display:grid;
+    gap:12px;
+    padding-left:22px;
+    color:#35465c;
+    overflow-wrap:anywhere;
+}
+
+.phase3-references li::marker{
+    color:#159579;
+    font-weight:700;
+}
+
+.phase3-references a{
+    color:#087e73;
+}
+
+@media(max-width:560px){
+    .phase3-asset-grid{
+        grid-template-columns:1fr;
+    }
+
+    .phase3-asset-wide{
+        grid-column:auto;
+    }
+
+    .phase3-asset-placeholder{
+        min-height:170px;
+        padding:18px;
+    }
+
+    .phase3-code{
+        max-height:360px;
+        padding:12px;
+        font-size:.75rem;
+    }
 }
 
 .motor-charts{

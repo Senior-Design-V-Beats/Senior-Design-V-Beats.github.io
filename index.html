@@ -47,6 +47,24 @@
                     </ul>
                 </details>
             </li>
+            <li class="phase-menu">
+                <details>
+                    <summary>Phase 3</summary>
+                    <ul class="phase-submenu">
+                        <li><a href="#phase-3">Alpha Prototyping Overview</a></li>
+                        <li><a href="#gimbal-camera-system">Gimbal Camera System</a></li>
+                        <li><a href="#camera-vibration-testing">Camera Vibration Testing</a></li>
+                        <li><a href="#camera-tracking-switching">Camera Tracking and Switching</a></li>
+                        <li><a href="#experimental-procedures-results">Experimental Procedures and Results</a></li>
+                        <li><a href="#project-budget">Project Budget</a></li>
+                        <li><a href="#equipment-list">Equipment List</a></li>
+                        <li><a href="#gantt-charts">Gantt Charts</a></li>
+                        <li><a href="#conclusions-next-steps">Conclusions and Next Steps</a></li>
+                        <li><a href="#appendix-supporting-documentation">Appendix and Supporting Documentation</a></li>
+                        <li><a href="#references">References</a></li>
+                    </ul>
+                </details>
+            </li>
         </ul>
 
     </nav>
@@ -992,6 +1010,562 @@
         </div>
     </section>
 
+    <section id="phase-3" class="section phase-section">
+        <div class="container">
+            <p class="phase-eyebrow">SENIOR DESIGN · ALPHA PROTOTYPING</p>
+            <h2>Phase 3 – Alpha Prototyping</h2>
+            <p class="phase-intro">
+                Prototype and evaluate automated camera tracking, camera stability under
+                music-induced vibration, and automatic camera switching.
+            </p>
+            <nav class="phase-index" aria-label="Phase 3 sections">
+                <a href="#gimbal-camera-system"><span>01</span>Gimbal Camera System</a>
+                <a href="#camera-vibration-testing"><span>02</span>Camera Vibration Testing</a>
+                <a href="#camera-tracking-switching"><span>03</span>Camera Tracking and Switching</a>
+                <a href="#experimental-procedures-results"><span>04</span>Experimental Procedures and Results</a>
+                <a href="#project-budget"><span>05</span>Project Budget</a>
+                <a href="#equipment-list"><span>06</span>Equipment List</a>
+                <a href="#gantt-charts"><span>07</span>Gantt Charts</a>
+                <a href="#conclusions-next-steps"><span>08</span>Conclusions and Next Steps</a>
+                <a href="#appendix-supporting-documentation"><span>09</span>Appendix and Supporting Documentation</a>
+                <a href="#references"><span>10</span>References</a>
+            </nav>
+        </div>
+    </section>
+
+    <section id="gimbal-camera-system" class="section phase-content">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 01</p>
+            <h2>Gimbal Camera System</h2>
+            <p>
+                The alpha gimbal combines a USB webcam, MG996R servo motors, a
+                microcontroller, and 3D-printed mounting components. Face-detection
+                software estimates the subject's position; pan and tilt commands move
+                the camera to keep the subject centered. The prototype was used to
+                evaluate tracking response and tune motor behavior as a proof of concept.
+            </p>
+            <p>
+                Four team-provided SolidWorks screenshots now illustrate the gimbal
+                views. The engineering drawing and wiring diagram are also included
+                below.
+            </p>
+
+            <div class="phase3-asset-grid" aria-label="Gimbal CAD and wiring figures">
+                <figure class="phase3-asset">
+                    <img src="assets/phase-3/figure-14-gimbal-isometric.png" alt="SolidWorks screenshot of the V-BEATS camera-gimbal assembly.">
+                    <figcaption>SolidWorks camera-gimbal model.</figcaption>
+                </figure>
+                <figure class="phase3-asset">
+                    <img src="assets/phase-3/figure-15-gimbal-rear-isometric.png" alt="Another SolidWorks screenshot of the camera-gimbal assembly.">
+                    <figcaption>Camera-gimbal assembly, alternate CAD view.</figcaption>
+                </figure>
+                <figure class="phase3-asset">
+                    <img src="assets/phase-3/figure-16-gimbal-front.png" alt="SolidWorks screenshot of the camera-gimbal assembly.">
+                    <figcaption>Camera-gimbal assembly, CAD view.</figcaption>
+                </figure>
+                <figure class="phase3-asset">
+                    <img src="assets/phase-3/figure-17-gimbal-side.png" alt="Additional SolidWorks screenshot of the camera-gimbal assembly.">
+                    <figcaption>Camera-gimbal assembly, additional CAD view.</figcaption>
+                </figure>
+                <figure class="phase3-asset phase3-asset-wide">
+                    <img src="assets/phase-3/figure-18-gimbal-engineering-drawing.png" alt="SolidWorks engineering drawing sheet for the V-BEATS gimbal assembly.">
+                    <figcaption>Camera-gimbal engineering drawing.</figcaption>
+                </figure>
+                <figure class="phase3-asset phase3-asset-wide">
+                    <img src="assets/phase-3/figure-19-gimbal-wiring-diagram.png" alt="Wiring diagram showing an Arduino Uno, breadboard, webcam, two servos, laptop, and power and signal connections.">
+                    <figcaption>Camera and servo wiring diagram.</figcaption>
+                </figure>
+            </div>
+            <p class="phase3-note">
+                The wiring description specifies an Arduino Uno and an external motor
+                supply with a shared ground for the step-response test. Refer to the
+                original wiring diagram before reproducing the circuit.
+            </p>
+        </div>
+    </section>
+
+    <section id="camera-vibration-testing" class="section phase-content phase-content-alt">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 02</p>
+            <h2>Camera Vibration Testing</h2>
+            <p>
+                A USB webcam recorded a stationary red dot on paper secured to a wall.
+                The team compared a 32-inch baseball bat with a 4-inch book on top and a
+                box, each with and without the alpha mount. Music played through a nearby
+                speaker while volume was raised gradually; the camera was placed
+                approximately two feet from the speaker for the baseball-bat setup and
+                approximately ten feet away for the box setup. Approximate sound levels
+                were recalled from phone readings with the NIOSH Sound Level Meter.
+            </p>
+            <p>
+                Tracker was used to follow the dot's horizontal and vertical image
+                positions by frame. The mounted camera's upward angle was about 25°,
+                unlike the unmounted configurations. These measurements describe image
+                movement of the target, not physical camera or mount displacement.
+            </p>
+
+            <div class="phase3-asset-grid" aria-label="Vibration testing figures">
+                <figure class="phase3-asset phase3-asset-wide">
+                    <img src="assets/phase-3/figure-20-camera-stability-tracker-analysis.png" alt="Tracker camera stability measurement graphic showing a stationary red-dot target and horizontal and vertical image-position plots. The plotted traces are approximate reconstructions.">
+                    <figcaption>
+                        Camera stability measurement example. The graph traces are
+                        approximate reconstructions from the supplied image.
+                    </figcaption>
+                </figure>
+                <figure class="phase3-asset phase3-asset-wide">
+                    <img src="assets/phase-3/figure-22-tracker-live-pixel-data.png" alt="Partial Tracker data table screenshot with time in seconds and horizontal and vertical pixel coordinates.">
+                    <figcaption>
+                        Tracker pixel-coordinate table sample. This is a partial
+                        screenshot of the data table;
+                        <a href="assets/phase-3/figure-22-tracker-live-pixel-data.png">open the full-size image</a>.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <figure class="phase3-asset phase3-asset-wide phase3-video-player">
+                <video controls preload="metadata" playsinline aria-label="Camera vibration test video">
+                    <source src="assets/phase-3/camera-vibration-demo.mp4" type="video/mp4">
+                    Your browser does not support embedded video.
+                    <a href="assets/phase-3/camera-vibration-demo.mp4">Open the camera vibration video.</a>
+                </video>
+                <figcaption>Camera vibration test video supplied by the team.</figcaption>
+            </figure>
+
+            <h3>Estimated horizontal image movement</h3>
+            <p>
+                For the baseball-bat recording without the mount, the report used a
+                visible span of approximately 17.5 inches across an assumed 640 pixels,
+                giving an estimated scale of 0.695 mm/pixel. The converted values below
+                represent equivalent movement at the target wall.
+            </p>
+            <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Estimated horizontal image movement table">
+                <table class="requirements-table phase3-table">
+                    <caption>Table 4. Estimated Horizontal Image Movement</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Recalled sound level*</th>
+                            <th scope="col">Horizontal movement range (mm)</th>
+                            <th scope="col">Horizontal RMS fluctuation (mm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>~70 dB</td><td>14.98</td><td>0.13</td></tr>
+                        <tr><td>~100 dB</td><td>2.65</td><td>0.10</td></tr>
+                        <tr><td>~135 dB</td><td>44.18</td><td>0.40</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <details class="phase3-details">
+                <summary>Expand supporting pixel-to-wall calculation</summary>
+                <p>
+                    The report estimates the horizontal image scale from a visible
+                    17.5-inch span across an assumed 640-pixel recording:
+                </p>
+                <pre class="phase3-code"><code>17.5 in × 25.4 mm/in = 444.5 mm
+444.5 mm ÷ 640 pixels = 0.6945 mm/pixel ≈ 0.695 mm/pixel
+estimated wall movement (mm) = image movement (pixels) × 0.695 mm/pixel</code></pre>
+                <p class="phase3-note">
+                    This is an estimated horizontal displacement at the target wall for
+                    the baseball-bat recording without the mount. It is not physical
+                    camera or mount displacement.
+                </p>
+            </details>
+            <p class="phase3-note">
+                *The report notes that sound levels were recalled rather than measured
+                live. Different camera angles, speaker distances, recording durations,
+                tracking errors, and setup drift limit comparisons; these results do not
+                establish a precise sound-level-to-vibration relationship.
+            </p>
+        </div>
+    </section>
+
+    <section id="camera-tracking-switching" class="section phase-content">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 03</p>
+            <h2>Camera Tracking and Switching</h2>
+            <h3>Gimbal step-response test</h3>
+            <p>
+                An Arduino Uno drove MG996R servos from an external supply with a shared
+                ground. A Python script sent a 160° step from about 10° toward 170° over
+                serial. Three proportional gains were compared across repeated runs:
+                0.02 (gentle), 0.03 (medium), and 0.06 (fast). The averaged test windows
+                were approximately 9.5–10.8 seconds.
+            </p>
+            <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Gimbal step response results table">
+                <table class="requirements-table phase3-table">
+                    <caption>Table 5. Averaged Gimbal Step-Response Summary</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Trial</th>
+                            <th scope="col">Kp gain</th>
+                            <th scope="col">Step size (deg)</th>
+                            <th scope="col">90% settling time (ms)</th>
+                            <th scope="col">Final steady-state error (deg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gentle</td><td>0.02</td><td>160</td><td>Did not settle</td><td>21.22</td></tr>
+                        <tr><td>Medium</td><td>0.03</td><td>160</td><td>7394.5</td><td>7.61</td></tr>
+                        <tr><td>Fast</td><td>0.06</td><td>160</td><td>3631.5</td><td>0.48</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <figure class="phase3-asset">
+                <img src="assets/phase-3/gimbal-step-response-comparison.png" alt="Gimbal step-response graph comparing pan angle over time for proportional gains of 0.02, 0.03, and 0.06 against a 170-degree target.">
+                <figcaption>Gimbal step-response comparison.</figcaption>
+            </figure>
+            <p>
+                Increasing gain improved the reported settling time and final error for
+                this large step. The logged angles and errors came from software/serial
+                output, not an independent optical encoder measuring the physical servo
+                shaft; the test does not by itself capture backlash, servo speed
+                saturation, or camera-detection latency.
+            </p>
+
+            <h3>Camera switching and tracking prototype</h3>
+            <p>
+                Two Tech Universe USB webcams were connected to a laptop running OBS
+                Studio. Python scripts used the OBS WebSocket server to switch among
+                DJ Camera, Audience Camera, and Wide Shot scenes. A test event list
+                simulated a DJ detection, audience selection, DJ selection, and tracking
+                loss; OBS confirmed all 4 of 4 scene switches. A switch command and its
+                confirmation took about 9–13 ms, which is not end-to-end video latency.
+            </p>
+            <ul class="phase-topics">
+                <li>YOLO processing took approximately 40–70 ms per frame on the laptop CPU, at about 10 still-image checks per second.</li>
+                <li>Because the webcams did not physically move, OBS cropping provided digital pan/zoom, up to 2× on 640 × 480 webcam images.</li>
+                <li>With both webcam crops moving in the “Both Cameras” scene, OBS remained at 60 fps with 0 skipped frames; Ctrl+C returned both cameras to full view in under one second.</li>
+                <li>A startup check compared several stills because OBS could retain an unplugged webcam's last frame.</li>
+                <li>Camera selection was still simulated; YOLO detections had not yet been connected to the on-air decision. The five-hour continuous-operation requirement (P7) remained to be tested.</li>
+            </ul>
+            <figure class="phase3-asset phase3-video-player">
+                <video controls preload="metadata" playsinline aria-label="Gimbal demonstration video">
+                    <source src="assets/phase-3/gimbal-demo.mp4" type="video/mp4">
+                    Your browser does not support embedded video.
+                    <a href="assets/phase-3/gimbal-demo.mp4">Open the gimbal demonstration video.</a>
+                </video>
+                <figcaption>Gimbal movement demonstration.</figcaption>
+            </figure>
+            <figure class="phase3-asset phase3-video-player">
+                <video controls preload="metadata" playsinline aria-label="Lens focus demonstration video">
+                    <source src="assets/phase-3/lens-focus-demo.mp4" type="video/mp4">
+                    Your browser does not support embedded video.
+                    <a href="assets/phase-3/lens-focus-demo.mp4">Open the lens-focus demonstration video.</a>
+                </video>
+                <figcaption>Lens focus demonstration.</figcaption>
+            </figure>
+            <div class="phase3-video-placeholder" role="group" aria-label="Camera switching demonstration video upload placeholder">
+                <strong>Camera tracking and switching demonstration</strong>
+                <span>Video placeholder — upload a demonstration video when available.</span>
+                <code>assets/phase-3/camera-switching-demo.mp4</code>
+            </div>
+        </div>
+    </section>
+
+    <section id="experimental-procedures-results" class="section phase-content phase-content-alt">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 04</p>
+            <h2>Experimental Procedures and Results</h2>
+            <h3>Vibration procedure and interpretation</h3>
+            <ol class="phase-topics">
+                <li>Record a fixed red-dot target with a USB webcam; compare the box and baseball-bat/book supports, with and without the alpha mount.</li>
+                <li>Gradually raise speaker volume without touching the camera or support, then use Tracker to measure the target's horizontal and vertical pixel positions by frame.</li>
+                <li>Convert the baseball-bat-without-mount horizontal image movement using the reported 0.695 mm/pixel estimate.</li>
+            </ol>
+            <p>
+                The box without the mount showed greater measured movement than the
+                baseball-bat setup in some conditions; adding the mount increased
+                fluctuations for the baseball-bat setup. The box-with-mount record was
+                relatively steady at the first two volume stages but had a large shift
+                at the extremely loud stage. The report cautions that webcam quality,
+                tracking errors, inconsistent geometry and distance, recalled sound
+                levels, and unsecured camera positions prevent a definitive ranking.
+            </p>
+            <h3>Step-response procedure and interpretation</h3>
+            <p>
+                The team issued the same 160° command at each gain, repeated runs, and
+                averaged logged time, target angle, commanded gimbal angle, and tracking
+                error. The 0.02 trial did not reach the 90% settling threshold within
+                the test window; the 0.03 and 0.06 trials settled in 7394.5 ms and
+                3631.5 ms, respectively. Follow-up testing should use a moving visual
+                target and independently measure actual servo displacement and latency.
+            </p>
+
+            <details class="phase3-details">
+                <summary>Expand raw vibration measurements (Appendix Tables A-5 to A-8)</summary>
+                <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Raw vibration data">
+                    <table class="requirements-table phase3-table">
+                        <caption>Table A-5. Baseball Bat Without Mount</caption>
+                        <thead><tr><th scope="col">Approximate sound level*</th><th scope="col">Horizontal range (pixels)</th><th scope="col">Vertical range (pixels)</th><th scope="col">Horizontal RMS fluctuation (pixels)</th><th scope="col">Vertical RMS fluctuation (pixels)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Moderate (~70 dB)</td><td>21.57</td><td>3.96</td><td>0.18</td><td>0.09</td></tr>
+                            <tr><td>Very loud (~100 dB)</td><td>3.81</td><td>0.53</td><td>0.15</td><td>0.03</td></tr>
+                            <tr><td>Extremely loud (~135 dB)</td><td>63.61</td><td>2.47</td><td>0.58</td><td>0.29</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Baseball bat with mount vibration data">
+                    <table class="requirements-table phase3-table">
+                        <caption>Table A-6. Baseball Bat With Mount</caption>
+                        <thead><tr><th scope="col">Approximate sound level*</th><th scope="col">Horizontal range (pixels)</th><th scope="col">Vertical range (pixels)</th><th scope="col">Horizontal RMS fluctuation (pixels)</th><th scope="col">Vertical RMS fluctuation (pixels)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Moderate (~70 dB)</td><td>44.93</td><td>15.99</td><td>3.02</td><td>3.40</td></tr>
+                            <tr><td>Very loud (~100 dB)</td><td>13.15</td><td>15.02</td><td>2.17</td><td>3.69</td></tr>
+                            <tr><td>Extremely loud (~135 dB)</td><td>50.69</td><td>18.98</td><td>2.13</td><td>3.22</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Box without mount vibration data">
+                    <table class="requirements-table phase3-table">
+                        <caption>Table A-7. Box Without Mount</caption>
+                        <thead><tr><th scope="col">Approximate sound level*</th><th scope="col">Horizontal range (pixels)</th><th scope="col">Vertical range (pixels)</th><th scope="col">Horizontal RMS fluctuation (pixels)</th><th scope="col">Vertical RMS fluctuation (pixels)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Moderate (~70 dB)</td><td>31.21</td><td>31.65</td><td>7.54</td><td>7.95</td></tr>
+                            <tr><td>Very loud (~100 dB)</td><td>31.90</td><td>27.47</td><td>9.21</td><td>5.83</td></tr>
+                            <tr><td>Extremely loud (~135 dB)</td><td>185.20</td><td>49.70</td><td>8.37</td><td>8.12</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Box with mount vibration data">
+                    <table class="requirements-table phase3-table">
+                        <caption>Table A-8. Box With Mount</caption>
+                        <thead><tr><th scope="col">Approximate sound level*</th><th scope="col">Horizontal range (pixels)</th><th scope="col">Vertical range (pixels)</th><th scope="col">Horizontal RMS fluctuation (pixels)</th><th scope="col">Vertical RMS fluctuation (pixels)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Moderate (~70 dB)</td><td>0.43</td><td>1.84</td><td>0.02</td><td>0.09</td></tr>
+                            <tr><td>Very loud (~100 dB)</td><td>0.14</td><td>0.09</td><td>0.02</td><td>0.01</td></tr>
+                            <tr><td>Extremely loud (~135 dB)</td><td>324.46</td><td>57.49</td><td>4.42</td><td>3.48</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="phase3-note">*Sound levels are approximate and were recalled, as described in the report.</p>
+            </details>
+        </div>
+    </section>
+
+    <section id="project-budget" class="section phase-content">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 05</p>
+            <h2>Project Budget</h2>
+            <p>
+                The report narrative says the sponsored-project budget was still being
+                finalized with the sponsor. Its budget table nevertheless reports the
+                following figures; both details are retained here as stated.
+            </p>
+            <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Project budget table">
+                <table class="requirements-table phase3-table">
+                    <caption>Table 6. Project Budget</caption>
+                    <thead><tr><th scope="col">Stevens budget</th><th scope="col">Expenses</th><th scope="col">Remaining</th></tr></thead>
+                    <tbody><tr><td>$700.00</td><td>$0.00</td><td>$700.00</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipment-list" class="section phase-content phase-content-alt">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 06</p>
+            <h2>Equipment List</h2>
+            <p>
+                These components supported the alpha pan-and-tilt and face-tracking
+                prototype while keeping prototype costs low.
+            </p>
+            <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Alpha prototype equipment list">
+                <table class="requirements-table phase3-table">
+                    <caption>Table 7. Equipment List</caption>
+                    <thead><tr><th scope="col">Item</th><th scope="col">Component</th><th scope="col">Quantity</th><th scope="col">Function / notes</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Tech Universe USB 2.0 Webcam</td><td>2</td><td>Optical video capture and real-time face-tracking input.</td></tr>
+                        <tr><td>2</td><td>Servo Motors (MG996R)</td><td>4</td><td>Pan and tilt actuation (2 servos per gimbal).</td></tr>
+                        <tr><td>3</td><td>3D-Printed Gimbal Assemblies</td><td>2</td><td>Custom-printed mechanical pan/tilt structural brackets.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="gantt-charts" class="section phase-content">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 07</p>
+            <h2>Gantt Charts</h2>
+            <p>
+                The report describes an updated schedule covering advisor and sponsor
+                meetings, prototype development, subsystem integration, testing, and
+                planned deliverables. The Phase 2 and Phase 3 schedule charts are shown
+                below; the Phase 1 chart is omitted.
+            </p>
+            <div class="phase3-asset-grid" aria-label="Project Gantt charts">
+                <figure class="phase3-asset">
+                    <img src="assets/phase-3/phase-2-gantt-chart.png" alt="Phase 2 project schedule chart showing technical analysis, motion, software, mounting and vibration, recording and livestreaming, purchasing, website, and team meetings across fall 2026.">
+                    <figcaption>Phase 2 project schedule.</figcaption>
+                </figure>
+                <figure class="phase3-asset phase3-asset-wide">
+                    <img src="assets/phase-3/phase-3-gantt-chart.png" alt="Phase 3 alpha-prototype schedule chart showing concept finalization, purchasing, gimbal fabrication, camera stability testing, camera switching, vibration analysis, beta planning, report, website, and presentation tasks from November to December 2026.">
+                    <figcaption>Phase 3 project schedule.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusions-next-steps" class="section phase-content phase-content-alt">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 08</p>
+            <h2>Conclusions and Next Steps</h2>
+            <p>
+                Alpha testing evaluated automated camera tracking, camera stability,
+                and automatic switching. The preliminary tests demonstrated feasibility
+                while identifying gaps before a beta prototype; they are not a full
+                validation under live DJ-performance conditions.
+            </p>
+            <ul class="phase-topics">
+                <li>Connect YOLO detections to the camera-selection decision and measure end-to-end video and tracking latency.</li>
+                <li>Run the integrated system for at least five hours to evaluate the stated P7 continuous-operation requirement.</li>
+                <li>Repeat vibration testing with cameras secured to a fixed surface, consistent geometry and speaker distance, marked calibration endpoints, equal recording intervals, live sound-level measurements, and a speaker-off baseline.</li>
+                <li>Test closed-loop gimbal tracking against a moving target; independently measure physical servo displacement and assess response smoothness, backlash, and latency.</li>
+                <li>Refine and integrate the subsystems, then test under realistic DJ-performance conditions to guide the beta prototype.</li>
+            </ul>
+            <p class="phase3-note">
+                The report cites ISO 12100:2010 for machinery safety and risk reduction,
+                and ISO 20816-1:2026 as general guidance for evaluating mechanical
+                vibration; the prototype tests are not presented as standards
+                certification.
+            </p>
+        </div>
+    </section>
+
+    <section id="appendix-supporting-documentation" class="section phase-content">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 09</p>
+            <h2>Appendix and Supporting Documentation</h2>
+            <p>
+                Appendix tables A-5 to A-8 are available in the collapsible raw-data
+                section above. Appendix simulation table A-4 is summarized in Table 5;
+                the report's per-trial logged outputs and code are supporting records,
+                not independent measurements of physical servo-shaft position.
+            </p>
+            <details class="phase3-details">
+                <summary>Expand step-response simulation results summary (Appendix Table A-4)</summary>
+                <div class="requirements-table-wrap phase3-table-wrap" tabindex="0" role="region" aria-label="Appendix step response simulation results">
+                    <table class="requirements-table phase3-table">
+                        <caption>Table A-4. Simulation Results Summary</caption>
+                        <thead><tr><th scope="col">Trial</th><th scope="col">Kp gain</th><th scope="col">Step size (deg)</th><th scope="col">90% settling time (ms)</th><th scope="col">Final steady-state error (deg)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Trial 1 (Gentle)</td><td>0.02</td><td>160</td><td>Did not settle</td><td>21.22</td></tr>
+                            <tr><td>Trial 2 (Medium)</td><td>0.03</td><td>160</td><td>7394.5</td><td>7.61</td></tr>
+                            <tr><td>Trial 3 (Fast)</td><td>0.06</td><td>160</td><td>3631.5</td><td>0.48</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="phase3-details">
+                <summary>Expand Python camera-tracking code excerpt from the report appendix</summary>
+                <p class="phase3-note">
+                    The appendix uses a green target and serial servo control. The excerpt
+                    below retains the reported camera, HSV, dead-zone, gain, smoothing,
+                    and angle-limit settings; use the original report for the full listing.
+                </p>
+                <pre class="phase3-code"><code>import cv2
+import serial
+import time
+
+ARDUINO_PORT = "COM5"
+ser = serial.Serial(ARDUINO_PORT, 115200, timeout=1)
+time.sleep(2)
+
+cap = cv2.VideoCapture(1, cv2.CAP_DSHOW)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+
+pan, tilt = 10.0, 100.0
+target_pan, target_tilt = 100.0, 10.0
+kp = 0.06
+smoothing = 0.6
+
+# The report filters for a green target in HSV, then tracks its largest contour.
+lower_color = (35, 120, 120)
+upper_color = (85, 255, 255)
+# The report applies a 45-pixel dead zone and clamps target commands to 10–170°.
+# It sends integer pan/tilt values to the Arduino over serial.</code></pre>
+            </details>
+            <details class="phase3-details">
+                <summary>Expand Arduino servo-control code from the report appendix</summary>
+                <pre class="phase3-code"><code>#include &lt;Servo.h&gt;
+
+Servo panServo;
+Servo tiltServo;
+int panAngle = 10;
+int tiltAngle = 100;
+
+void setup() {
+  Serial.begin(115200);
+  panServo.attach(7);
+  tiltServo.attach(6);
+  panServo.write(panAngle);
+  tiltServo.write(tiltAngle);
+  delay(2000);
+  while (Serial.available() &gt; 0) {
+    Serial.read();
+  }
+}
+
+void loop() {
+  if (Serial.available() &gt; 0) {
+    int newPan = Serial.parseInt();
+    int newTilt = Serial.parseInt();
+    if (Serial.read() == '\n') {
+      panAngle = constrain(newPan, 10, 170);
+      tiltAngle = constrain(newTilt, 100, 170);
+      panServo.write(panAngle);
+      tiltServo.write(tiltAngle);
+    }
+  }
+}</code></pre>
+                <p class="phase3-note">
+                    Pin assignments, initial angles, serial rate, startup delay, and
+                    clamps above follow the report listing.
+                </p>
+            </details>
+            <h3>Media note</h3>
+            <p>
+                The supplied images now illustrate the gimbal, wiring, vibration test,
+                gimbal response, and Phase 2 and Phase 3 schedules. The Phase 1 schedule
+                chart is omitted.                 Camera-vibration, gimbal, and lens-focus videos are included. A separate
+                camera-switching demonstration can be added when available.
+            </p>
+        </div>
+    </section>
+
+    <section id="references" class="section phase-content phase-content-alt">
+        <div class="container phase-content-inner phase-2-content">
+            <p class="phase-section-number">PHASE 3 · 10</p>
+            <h2>References</h2>
+            <p>References transcribed from the report's reference section.</p>
+            <ol class="phase3-references">
+                <li>Connell, Adam. “34 Live Streaming Statistics (2026 Data + Trends).” <a href="https://adamconnell.me/live-streaming-statistics/">adamconnell.me</a>.</li>
+                <li>Aerotech. “What Is a Stewart Hexapod Platform?” <a href="https://go.aerotech.com/in-motion/what-is-a-stewart-hexapod-platform-key-functions-benefit">Aerotech</a>.</li>
+                <li>“Pixellot Unveils Pixellot Show S3.” <cite>Advanced Television</cite>, 24 May 2023. <a href="https://www.advanced-television.com/2023/05/24/pixellot-unveils-pixellot-show-s3/">advanced-television.com</a>.</li>
+                <li>“PIXELLOT Releases Livestreaming on Pixellot Air Mobile Camera, Bringing Live Coverage to All Levels.” <cite>Athletic Business</cite>, 8 Sept. 2022. <a href="https://www.athleticbusiness.com/industry-press-room/press-release/15296581/pixellot-releases-livestreaming-on-pixellot-air-mobile-camera-bringing-live-coverage-to-all-levels">athleticbusiness.com</a>.</li>
+                <li>AVer Information Inc. “TR313V2: 12X 4K PTZ Live Streaming Camera.” AVer USA, 2024. <a href="https://www.averusa.com/products/ptz-camera/tr313v2">averusa.com</a>.</li>
+                <li>“TR313V2 12X 4K AI Auto Tracking Camera: Product Specifications.” AVer USA, 2024. <a href="https://www.averusa.com/pro-av/downloads/datasheet-brochure/tr313v2-datasheet.pdf">Product specifications (PDF)</a>.</li>
+                <li>“OBSBOT Tail 2 AI-Powered PTZR 4K Live Production Camera.” B&amp;H Photo Video, 2025. <a href="https://www.bhphotovideo.com/c/product/1870607-REG/obsbot_oab_2305_cw_tail_2_ai_powered_ptz.html">bhphotovideo.com</a>.</li>
+                <li>“PTZ Streaming Camera Market Report.” Foriio. <a href="https://foriio.com/works/2305437">foriio.com</a>.</li>
+                <li>Hu, Shaopeng, et al. “Monocular Stereo Measurement Using High-Speed Catadioptric Tracking.” <cite>Sensors</cite>, vol. 17, no. 8, 2017, p. 1839. <a href="https://doi.org/10.3390/s17081839">doi:10.3390/s17081839</a>.</li>
+                <li>International Organization for Standardization. <cite>ISO 12100:2010: Safety of Machinery—General Principles for Design—Risk Assessment and Risk Reduction.</cite> 2010. <a href="https://www.iso.org/standard/51528.html">iso.org</a>.</li>
+                <li>Liles, Bennett. “PTZ Cameras and Streaming Devices.” <cite>Sound &amp; Video Contractor</cite>, vol. 39, no. 2, Feb. 2021.</li>
+                <li>Martin, Scott. “Pixellot Scores a Goal for Amateur Sports by Automating Video Analysis with AI.” NVIDIA Blog. <a href="https://blogs.nvidia.com/?p=41045">blogs.nvidia.com</a>.</li>
+                <li>Muller-Karger, Carmen. “Harmonically Excited Systems.” <cite>Mechanical Vibrations</cite>, Florida International University, n.d. Lecture slides, adapted from Singiresu S. Rao, <cite>Mechanical Vibrations</cite>, 6th ed., Pearson.</li>
+                <li>OBSBOT. “AI Meets Creativity: OBSBOT Tail 2 Brings Next-Gen Tracking &amp; PTZR 4K Filmmaking.” 20 Mar. 2025. <a href="https://www.obsbot.com/news/tail-2-launches">obsbot.com</a>.</li>
+                <li>“OBSBOT Tail 2 Downloads and Support.” OBSBOT, 2025. <a href="https://www.obsbot.com/obsbot-tail-2-ptzr-4k-live-production-camera">obsbot.com</a>.</li>
+                <li>“OBSBOT’s New Flagship Tail 2 Empowered by NDI for Seamless Live Production.” OBSBOT, 19 Mar. 2025. <a href="https://www.obsbot.com/news/obsbot-tail-2-powered-by-ndi">obsbot.com</a>.</li>
+                <li>“Pan-Tilt-Zoom Camera.” <cite>Wikipedia</cite>, Wikimedia Foundation. <a href="https://en.wikipedia.org/wiki/PTZ_camera">wikipedia.org</a>.</li>
+                <li>Reid, Jimmy. “Enhancing Hybrid Audio.” <cite>Sound &amp; Video Contractor</cite>, vol. 41, no. 5, May 2023.</li>
+                <li>Rogallo, Vernon L., and Frank Neuman. <cite>A Wide-Range Piezoelectric Momentum Transducer for Measuring Micrometeoroid Impacts.</cite> NASA Technical Note D-2938, July 1965. <a href="https://ntrs.nasa.gov/api/citations/19650019040/downloads/19650019040.pdf">NASA</a>.</li>
+                <li>StreamGeeks. “Who’s Using PTZ Cameras?” 10 Nov. 2021. <a href="https://streamgeeks.us/whos-using-ptz-cameras/">streamgeeks.us</a>.</li>
+                <li>San José State University. <cite>Sound Pressure Measurement.</cite> <a href="https://www.sjsu.edu/people/burford.furman/docs/me120/SoundPressureLab.pdf">Sound Pressure Lab (PDF)</a>.</li>
+                <li>Wisehart, Cynthia. “Streaming Devices.” <cite>Sound &amp; Video Contractor</cite>, vol. 39, no. 10, Oct. 2021.</li>
+            </ol>
+        </div>
+    </section>
+
     <!-- IMPACT -->
 
     <section class="impact">
@@ -1024,6 +1598,48 @@
         </p>
     </div>
     </footer>
+
+    <script>
+        const phaseMenus = [...document.querySelectorAll(".phase-menu details")];
+
+        function closePhaseMenus() {
+            phaseMenus.forEach((menu) => {
+                menu.open = false;
+            });
+        }
+
+        phaseMenus.forEach((menu) => {
+            menu.addEventListener("toggle", () => {
+                if (menu.open) {
+                    phaseMenus.forEach((otherMenu) => {
+                        if (otherMenu !== menu) {
+                            otherMenu.open = false;
+                        }
+                    });
+                }
+            });
+
+            menu.querySelectorAll(".phase-submenu a").forEach((link) => {
+                link.addEventListener("click", closePhaseMenus);
+            });
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!(event.target instanceof Element) || !event.target.closest(".phase-menu")) {
+                closePhaseMenus();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                const openMenu = phaseMenus.find((menu) => menu.open);
+                closePhaseMenus();
+                if (openMenu) {
+                    openMenu.querySelector("summary").focus();
+                }
+            }
+        });
+    </script>
 
 </body>
 </html>
